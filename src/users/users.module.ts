@@ -15,6 +15,6 @@ import { ZitadelProvisioningService } from './zitadel-provisioning.service.js';
   imports: [AuthModule, PrismaModule],
   controllers: [UsersController, InvitationController, ZitadelProvisioningController],
   providers: [UsersService, OperationalUserGuard, RolesGuard, InvitationService, RegistrationTokenGuard, ZitadelProvisioningService],
-  exports: [UsersService, OperationalUserGuard, RolesGuard, AuthModule],
+  exports: [ZitadelProvisioningService, UsersService, OperationalUserGuard, RolesGuard, AuthModule],
 })
 export class UsersModule {}
