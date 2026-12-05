@@ -178,6 +178,7 @@ model Customer {
 
 // A self-registration is separate from both the customer and its access account.
 model CustomerRegistration {
+  inviteSubject String? @unique
   id          String   @id @default(cuid())
   customerId  String   @unique
   userId      String   @unique

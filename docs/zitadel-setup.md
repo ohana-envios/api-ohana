@@ -27,3 +27,9 @@ La API usa introspección y comprueba `active`, `iss`, `aud`, `client_id`, `sub`
 La política MFA se aplica en ZITADEL, no en la web. Una configuración local o la existencia de este código no demuestran que MFA esté activo. Antes de publicar, revisar la política en la consola y ejecutar una prueba real de inicio de sesión. El correo de la instancia puede requerir proveedor SMTP propio para una entrega fiable en producción; revisar los términos actuales del plan y probar invitaciones y recuperación.
 
 Fuentes: https://zitadel.com/docs/sdk-examples/react · https://zitadel.com/docs/guides/integrate/token-introspection/basic-auth · https://zitadel.com/docs/guides/manage/console/default-settings · https://help.zitadel.com/security-best-practices-validating-audience-aud-claims-in-zitadel-access-tokens
+
+### Invitación al registrar un cliente desde administración
+
+Web y móvil usan `POST /api/customer-registrations/admin/invite` con nombre, tipo, teléfono y correo de acceso. La acción requiere un administrador habilitado incluido en `ZITADEL_USER_INVITER_SUBJECTS`. La API reserva la ficha, el usuario con rol cliente y el identificador de ZITADEL. Luego solicita a ZITADEL el envío del correo de activación y habilita el acceso de esa identidad. El enlace permite verificar el correo e iniciar la configuración de credenciales. La política de la organización determina el segundo factor al iniciar sesión en Ohana.
+
+Si el proveedor falla, se puede confirmar de nuevo con los mismos datos. La API reutiliza la ficha y la identidad reservadas. Si el correo ya pertenece a otra identidad en ZITADEL, el administrador debe revisar la ficha y utilizar el flujo de vinculación de identidad existente. La respuesta de éxito indica que ZITADEL aceptó el envío. La recepción, activación, configuración del MFA y el ingreso al portal requieren una prueba con una casilla nueva.
